@@ -1,0 +1,145 @@
+/* === 设计系统 · 全局统一浅色 === */
+:root {
+  /* 背景色阶（同一色族，从深到浅） */
+  --page-bg:    #F0F4F8;   /* 页面底色 */
+  --sidebar-bg: #1B2333;   /* 侧边栏：深色，与内容区形成对比但自身统一 */
+  --topbar-bg:  #1B2333;   /* 顶栏同侧边栏：两者是一个整体 */
+  --card-bg:    #FFFFFF;   /* 卡片白色 */
+  --hover-bg:   #F7F9FC;   /* 表格行 hover */
+  --muted-bg:   #F0F4F8;   /* 表格头、input、tag 背景 */
+
+  /* 边框 */
+  --border:     #E4EAF0;
+  --border-2:   #C8D3DE;
+
+  /* 语义色 */
+  --up:         #D32F2F;   /* 涨 — 中国A股红 */
+  --down:       #2E7D32;   /* 跌 — 中国A股绿 */
+  --flat:       #90A4AE;
+
+  /* 强调色 */
+  --accent:     #1565C0;
+  --accent-2:   #1976D2;
+  --accent-bg:  #E3F0FF;
+
+  /* 文字 */
+  --text-1:     #0D1B2A;   /* 标题、重要数据 */
+  --text-2:     #445566;   /* 正文 */
+  --text-3:     #8FA3B0;   /* 辅助、标签 */
+  --text-inv:   #E8EEF4;   /* 反色（用于深色背景） */
+  --text-inv-2: #90A4AE;   /* 反色辅助 */
+
+  /* 字体 */
+  --font: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* 间距 */
+  --gap:    16px;
+  --r:       6px;
+  --shadow: 0 1px 3px rgba(0,21,41,.06), 0 1px 2px rgba(0,21,41,.04);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text-1);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 工具类 */
+.num  { font-variant-numeric: tabular-nums; }
+.up   { color: var(--up)   !important; }
+.down { color: var(--down) !important; }
+.flat { color: var(--flat) !important; }
+
+/* 卡片 */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+}
+
+/* Ant Design 亮色覆盖 */
+.ant-btn-primary { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+.ant-btn-primary:hover { background: var(--accent-2) !important; border-color: var(--accent-2) !important; }
+
+.ant-input, .ant-input-affix-wrapper {
+  background: #fff !important;
+  border-color: var(--border-2) !important;
+  color: var(--text-1) !important;
+}
+.ant-input:focus, .ant-input-affix-wrapper-focused {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(21,101,192,.15) !important;
+}
+.ant-input::placeholder { color: var(--text-3) !important; }
+
+.ant-select-selector { background: #fff !important; border-color: var(--border-2) !important; color: var(--text-1) !important; }
+.ant-select-selector:hover { border-color: var(--accent) !important; }
+.ant-select-dropdown { background: #fff !important; border: 1px solid var(--border) !important; box-shadow: 0 4px 16px rgba(0,0,0,.1) !important; }
+.ant-select-item { color: var(--text-1) !important; }
+.ant-select-item-option-active, .ant-select-item-option-selected { background: var(--muted-bg) !important; }
+
+.ant-table-wrapper { background: transparent; }
+.ant-table { background: transparent !important; color: var(--text-1) !important; }
+.ant-table-thead > tr > th {
+  background: var(--muted-bg) !important;
+  color: var(--text-3) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 8px 12px !important;
+}
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text-1) !important;
+  padding: 8px 12px !important;
+}
+.ant-table-tbody > tr:hover > td { background: var(--hover-bg) !important; }
+.ant-pagination .ant-pagination-item-active { border-color: var(--accent); }
+.ant-pagination .ant-pagination-item-active a { color: var(--accent); }
+.ant-spin-dot-item { background: var(--accent) !important; }
+.ant-segmented { background: var(--muted-bg) !important; border: 1px solid var(--border) !important; }
+.ant-segmented-item { color: var(--text-2) !important; }
+.ant-segmented-item-selected { background: #fff !important; color: var(--text-1) !important; box-shadow: var(--shadow) !important; }
+.ant-empty-description { color: var(--text-3) !important; }
+
+/* page-stack：纵向堆叠布局，卡片间距 16px */
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* 让 a-spin 的内部包装层也参与 flex 布局，不打断 gap */
+.page-stack .ant-spin-nested-loading,
+.page-stack .ant-spin-container {
+  display: contents;   /* 穿透包装层，子元素直接参与外层 flex */
+}
+
+/* 内部独立 flex stack（用在 a-spin 内层手动声明 flex 的场景） */
+.inner-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* page-stack 中的卡片统一底部间距（兜底方案） */
+.page-stack > .card,
+.inner-stack > .card,
+.page-stack > .rank-grid,
+.page-stack > .two-col,
+.inner-stack > .rank-grid,
+.inner-stack > .two-col {
+  /* display:contents 处理了大多数情况，这里只作保险 */
+}
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "frontend-design": {
+      "source": "OpenBMB/PilotDeck",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "computedHash": "8d3e83703c085f14bb2db77f2f396695250719e7737c4e931e12dbd7a59ee483"
+    }
+  }
+}
